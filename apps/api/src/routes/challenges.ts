@@ -26,7 +26,9 @@ export async function challengeRoutes(app: FastifyInstance) {
       const userId = (request.user as { id: string }).id;
       const schema = z.object({
         challengedId: z.string(),
-        format: z.enum(["BO3", "BO5"]),
+        format: z.enum(["BO3", "BO5", "FT5"]),
+        ranked: z.boolean().default(true),
+        character: z.string().max(30).optional(),
       });
 
       const body = schema.safeParse(request.body);
@@ -55,7 +57,7 @@ export async function challengeRoutes(app: FastifyInstance) {
           challengerId: userId,
           challengedId: body.data.challengedId,
           format: body.data.format,
-        },
+        } as any,
         include: {
           challenger: { select: { id: true, username: true, connectCode: true } },
           challenged: { select: { id: true, username: true, connectCode: true } },

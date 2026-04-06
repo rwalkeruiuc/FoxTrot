@@ -46,6 +46,9 @@ model ArenaEntry {
   id        String   @id @default(cuid())
   userId    String   @unique
   format    Format
+  ranked    Boolean  @default(true)
+  character String?
+  region    String?
   note      String?
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -166,6 +169,8 @@ model TournamentMatch {
 enum Format {
   BO3
   BO5
+  FT5
+  ENDLESS
 }
 
 enum SubscriptionStatus {
